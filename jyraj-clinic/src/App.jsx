@@ -8,6 +8,7 @@ import { MedFloat, EcgLine, OfferArt } from './components/MedicalFX.jsx'
 const lz = (n) => lazy(() => import('./pages.jsx').then((m) => ({ default: m[n] })))
 const AboutPage = lz('AboutPage'), SpecialityPage = lz('SpecialityPage'), SpecialityDetail = lz('SpecialityDetail'), DoctorPage = lz('DoctorPage'), ContactPage = lz('ContactPage'), GalleryPage = lz('GalleryPage')
 import { specialityPages } from './specialityData.js'
+import { FAQ } from './faq.js'
 import ParticleFXFooter from './components/ui/particle-fx-footer.jsx'
 import { PHONE, EMAIL, EMERGENCY, doctors, reviews, offerings, media, serviceOptions, specialities, stats, CONTACT } from './data.js'
 
@@ -30,9 +31,9 @@ const TITLES = {
 }
 const PAGES = { '/about': AboutPage, '/speciality': SpecialityPage, '/contact': ContactPage, '/gallery': GalleryPage }
 
-function useRoute() {
-  const norm = () => (location.pathname.replace(/\/+$/, '') || '/')
-  const [path, setPath] = useState(norm)
+function useRoute(ssrPath) {
+  const norm = () => (typeof location === 'undefined' ? '/' : location.pathname.replace(/\/+$/, '') || '/')
+  const [path, setPath] = useState(() => ssrPath || norm())
   useEffect(() => {
     const pop = () => setPath(norm())
     const click = (e) => {
@@ -49,9 +50,7 @@ function useRoute() {
     return () => { removeEventListener('popstate', pop); document.removeEventListener('click', click) }
   }, [])
   useEffect(() => {
-    const sp = path.startsWith('/speciality/') && specialityPages.find((x) => x.slug === path.slice(12))
-    const dn = path.startsWith('/doctor/') && Object.keys(DOC_SLUG).find((k) => DOC_SLUG[k] === path.slice(8))
-    document.title = sp ? sp.title + ' – Jyraj Clinic, Noida' : dn ? dn + ' – Jyraj Clinic, Noida' : TITLES[path] || TITLES['/']
+    import('./seo.js').then((m) => m.applyHead(path))
     const id = location.hash.slice(1)
     const go = () => { const el = id && document.getElementById(id); if (el) el.scrollIntoView(); else scrollTo(0, 0) }
     requestAnimationFrame(() => requestAnimationFrame(go))
@@ -131,7 +130,7 @@ function Header({ onMenu, path }) {
       <a href="/" className="mini-brand" aria-label="Jyraj Clinic"><Logo size={38} /><span>JYRAJ CLINIC</span></a>
       <a className="pill" target="_blank" rel="noopener" href={`https://wa.me/${WA}?text=${encodeURIComponent('Hello, I would like to learn more about Jyraj Clinic treatments.')}`}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.100-1.300A10 10 0 1 0 12 2zm5.200 14c-.2.600-1.200 1.100-1.700 1.200-.5.100-1 .1-1.700-.100-3-1.200-5-4.300-5.100-4.500-.2-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .500l-.4.600-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.200.5.100.6-.1l.8-1c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.300z" /></svg>
-        WhatsApp us
+        <span className="pill-t">WhatsApp us</span>
       </a>
       <nav className="navbar" aria-label="Main">
         {NAV.map(([l, h]) => {
@@ -327,7 +326,8 @@ function Involve() {
   )
 }
 
-const SOCIAL_ICONS = {
+export const SOCIAL_ICONS = {
+  X: <path d="M4 4l6.6 8.800L4.300 20h1.900l5.300-6.100L16 20h4l-6.900-9.200L19.200 4h-1.900l-4.700 5.400L8.600 4z" />,
   Facebook: <path d="M14 8h2.5V5H14c-2.2 0-3.5 1.4-3.5 3.6V11H8v3h2.5v6h3v-6h2.4l.5-3h-2.9V9c0-.6.4-1 1-1z" />,
   YouTube: <><rect x="3" y="6" width="18" height="12" rx="3.500" /><path d="M10.500 9.500v5l4.200-2.500z" /></>,
   Instagram: <><rect x="4" y="4" width="16" height="16" rx="4.500" /><circle cx="12" cy="12" r="3.500" /><circle cx="16.800" cy="7.200" r=".6" /></>,
@@ -337,31 +337,48 @@ const DOC_SLUG = { 'Dr. Jyoti Gupta': 'jyoti-gupta', 'Dr. Rajesh Prasad Gupta': 
 
 export function Doctors() {
   return (
-    <section id="doctors" className="docs2 wrap">
+    <section id="doctors" className="ed wrap">
       <MedFloat kind="doctors" />
-      <div className="d2-head">
-        <h2 className="big rv">Meet Our <em>Specialists</em></h2>
-        <p className="lead rv">Discover the expertise of our top specialists.</p>
-      </div>
-      <div className="d2-grid">
-        {doctors.map((d, i) => (
-          <article className="d2-card rv" key={d.name} style={{ '--d': i * 90 + 'ms' }}>
-            <a className="d2-photo" href={'/doctor/' + DOC_SLUG[d.name]} tabIndex={-1} aria-hidden="true"><img src={d.img} alt="" loading="lazy" /></a>
-            <div className="d2-info">
-              <h3><a href={'/doctor/' + DOC_SLUG[d.name]}>{d.name}</a></h3>
-              <p className="d2-role">{d.role}</p>
-              <p className="d2-text">{d.text}</p>
-              <a className="d2-view" href={'/doctor/' + DOC_SLUG[d.name]}>View profile <svg width="16" height="11" viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1 6h15M11 1l5 5-5 5" /></svg></a>
-              <div className="d2-social">
-                {CONTACT.social.map(([n, u]) => (
-                  <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n + ' (opens in a new tab)'}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SOCIAL_ICONS[n]}</svg>
+      <header className="ed-head">
+        <span className="ed-vert" aria-hidden="true">Our team</span>
+        <div>
+          <p className="eyebrow rv">Our specialists</p>
+          <h2 className="big rv">Meet Our <em>Specialists</em></h2>
+          <p className="lead rv">Discover the expertise of our top specialists.</p>
+        </div>
+      </header>
+      <div className="ed-list">
+        {doctors.map((d, i) => {
+          const href = '/doctor/' + DOC_SLUG[d.name]
+          return (
+            <article className="ed-item rv" key={d.name}>
+              <a className="ed-fig" href={href} tabIndex={-1} aria-hidden="true">
+                <span className="ed-frame" />
+                <span className="ed-photo"><img src={d.img} alt="" loading="lazy" /></span>
+                <span className="ed-vert" aria-hidden="true">Specialist</span>
+              </a>
+              <div className="ed-txt">
+                <span className="ed-no" aria-hidden="true">0{i + 1}</span>
+                <p className="ed-role">{d.role}</p>
+                <h3><a href={href}>{d.name}</a></h3>
+                <p className="ed-desc">{d.text}</p>
+                <div className="ed-actions">
+                  <a className="ed-view" href={href}>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M2 6V2h4M14 2h4v4M18 14v4h-4M6 18H2v-4" /><circle cx="10" cy="10" r="1.6" /></svg>
+                    View profile
                   </a>
-                ))}
+                  <div className="d2-social">
+                    {CONTACT.social.map(([n, u]) => (
+                      <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n + ' (opens in a new tab)'}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SOCIAL_ICONS[n]}</svg>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
     </section>
   )
@@ -422,11 +439,11 @@ function Media() {
   )
 }
 
-function Review({ r }) {
+function Review({ r, dup }) {
   const [open, setOpen] = useState(false)
   const long = r.text.length > 230
   return (
-    <article className="rcard">
+    <article className="rcard" aria-hidden={dup || undefined}>
       <div className="rhead">
         <span className="avatar">{r.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
         <div><b>{r.name}</b><small>Posted on Google</small></div>
@@ -434,24 +451,53 @@ function Review({ r }) {
       </div>
       <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <p className={'rtext' + (open || !long ? ' open' : '')}>{r.text}</p>
-      {long && <button className="rmore" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Show less' : 'Read more'}</button>}
+      {long && <button className="rmore" onClick={() => setOpen(!open)} aria-expanded={open} tabIndex={dup ? -1 : undefined}>{open ? 'Show less' : 'Read more'}</button>}
     </article>
   )
 }
 
 function Stories() {
-  const rail = useRef(null)
-  const step = (d) => rail.current.scrollBy({ left: d * Math.min(420, rail.current.clientWidth * .9), behavior: 'smooth' })
+  const half = Math.ceil(reviews.length / 2)
+  const rows = [reviews.slice(0, half), reviews.slice(half)]
   return (
     <section id="stories" className="stories">
       <div className="wrap">
         <div className="stories-head rv">
           <div><p className="eyebrow">Testimonials</p><h2 className="big">Patient <em>Experience</em></h2><p className="lead">Verified reviews posted on Google by our patients.</p></div>
-          <div className="rnav"><button onClick={() => step(-1)} aria-label="Previous reviews">←</button><button onClick={() => step(1)} aria-label="Next reviews">→</button></div>
         </div>
       </div>
-      <div className="rrail" ref={rail} tabIndex={0} aria-label="Patient reviews">
-        {reviews.map((r) => <Review key={r.name} r={r} />)}
+      <div className="mq" aria-label="Patient reviews">
+        {rows.map((row, k) => (
+          <div className={'mq-row' + (k ? ' rev' : '')} key={k} style={{ '--t': 70 + k * 12 + 's' }}>
+            <div className="mq-track">
+              {[0, 1].map((c) => (
+                <div className="mq-set" key={c} aria-hidden={c ? true : undefined}>
+                  {row.map((r) => <Review key={r.name} r={r} dup={c === 1} />)}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="faq wrap">
+      <div className="faq-head rv">
+        <p className="eyebrow">Good to know</p>
+        <h2 className="big sm">Frequently asked <em>questions</em></h2>
+        <p className="lead">Quick answers about Jyraj Clinic, our doctors, timings and how to book.</p>
+      </div>
+      <div className="faq-list">
+        {FAQ.map((f, i) => (
+          <details className="faq-it rv" key={f.q} style={{ '--d': i * 50 + 'ms' }}>
+            <summary><span>{f.q}</span><i aria-hidden="true" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   )
@@ -594,6 +640,7 @@ function Home() {
         <EcgLine label="Trusted by patients across Noida" />
         <Media />
         <Stories />
+        <Faq />
         <Begin />
         <Contact />
       </div>
@@ -601,9 +648,9 @@ function Home() {
   )
 }
 
-export default function App() {
+export default function App({ ssrPath }) {
   const [menu, setMenu] = useState(false)
-  const path = useRoute()
+  const path = useRoute(ssrPath)
   useReveal(); useParallax()
   const Page = PAGES[path] || (path.startsWith('/speciality/') ? () => <SpecialityDetail slug={path.slice(12)} /> : path.startsWith('/doctor/') ? () => <DoctorPage slug={path.slice(8)} /> : null)
   return (

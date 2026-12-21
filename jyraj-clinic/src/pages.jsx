@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DotPattern } from './components/ui/dot-pattern'
 import { MedFloat, EcgLine } from './components/MedicalFX.jsx'
-import { Doctors, SPEC_LAYOUT } from './App.jsx'
+import { Doctors, SPEC_LAYOUT, SOCIAL_ICONS } from './App.jsx'
 import { specialities, CONTACT, EMAIL, PHONE } from './data.js'
 import { specialityPages } from './specialityData.js'
 import { doctorPages } from './doctorData.js'
@@ -332,6 +332,17 @@ export function DoctorPage({ slug }) {
               <a className="inv-btn dk" href="/contact#book">Book Appointment <Arrow /></a>
               <a className="cta-ghost" href={'tel:' + CONTACT.phoneIntl.replace(/-/g, '')}>Call {CONTACT.phone}</a>
             </div>
+            {slug === 'rajesh-prasad-gupta' ? (
+              <div className="dr-social">
+                <span>Follow Dr. Rajesh</span>
+                {CONTACT.social.map(([n, u]) => (
+                  <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n + ' (opens in a new tab)'}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SOCIAL_ICONS[n]}</svg>
+                    <b>{n}</b>
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
         <EcgLine label={'About ' + d.name} />

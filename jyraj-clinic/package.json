@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js",
-    "build": "node node_modules/vite/bin/vite.js build",
-    "preview": "node node_modules/vite/bin/vite.js preview"
+    "build": "node node_modules/vite/bin/vite.js build && node node_modules/vite/bin/vite.js build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "build:client": "node node_modules/vite/bin/vite.js build"
   },
   "dependencies": {
     "@fontsource/geist": "^5.3.1",

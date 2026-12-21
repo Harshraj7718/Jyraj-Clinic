@@ -136,7 +136,7 @@ const SANS = "'Geist', ui-sans-serif, system-ui, sans-serif"
 
 const CSS =
   ".pph-root{--pph-wall:#EDF2F1;--pph-floor:#dde7e4;--pph-light:rgba(255,255,255,.8);--pph-green:#16211D;--pph-text:#16211D;--pph-on:#EDF2F1;--pph-shade:22,33,29;position:relative;width:100%;overflow:hidden;container-type:size;container-name:pph;isolation:isolate;background:var(--pph-wall);color:var(--pph-text);font-family:" + SANS + "}" +
-  ".pph-in{position:absolute;inset:0;--g:clamp(20px,4cqw,72px);--nav:clamp(76px,9cqh,96px);--F:min(calc((100cqw - 2 * var(--g)) * 0.86 / 3.6),calc((100cqh - var(--nav) - 190px) / 1.6));--rk:1.75;--wk:1.39;--floor:calc(100cqh - 0.1 * var(--F));--rw:calc(var(--rk) * var(--F));--rh:calc(var(--rw) * 0.4944);--rx:calc(var(--g) + 0.6 * var(--F));--base:calc(var(--floor) - var(--rh) + 0.2 * var(--F));--wt:calc(var(--base) - 0.84 * var(--F));--ww:calc(var(--wk) * var(--F));--wh:calc(var(--ww) * 0.8974);--wx:calc(var(--rx) + var(--rw) - 0.1 * var(--ww));--wy:max(calc(var(--nav) + 12px),calc(var(--wt) + 0.3 * var(--F) - var(--wh)));--lg:calc(0.3 * var(--F))}" +
+  ".pph-in{position:absolute;inset:0;--g:clamp(20px,4cqw,72px);--nav:clamp(76px,9cqh,96px);--F:min(calc((100cqw - 2 * var(--g)) * 0.86 / 3.6),calc((100cqh - var(--nav) - 190px) / 1.6));--rk:1.75;--wk:1.39;--floor:calc(100cqh - 0.1 * var(--F));--rw:calc(var(--rk) * var(--F));--rh:calc(var(--rw) * 0.4944);--rx:calc(var(--g) + 0.6 * var(--F));--base:calc(var(--floor) - var(--rh) + 0.2 * var(--F));--wt:calc(var(--base) - 0.84 * var(--F));--ww:calc(var(--wk) * var(--F));--wh:calc(var(--ww) * 0.8974);--wx:calc(var(--rx) + var(--rw) - 0.1 * var(--ww));--wy:max(calc(var(--nav) + 12px),calc(var(--wt) + 0.3 * var(--F) - var(--wh)));--lg:calc(0.5 * var(--F))}" +
   ".pph-room{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 75% at 6% 0%,var(--pph-light),transparent 70%),linear-gradient(to bottom,var(--pph-wall) 0,var(--pph-wall) calc(var(--floor) - 0.45 * var(--F)),var(--pph-floor) calc(var(--floor) - 0.05 * var(--F)),var(--pph-floor) 100%)}" +
   ".pph-root a:focus-visible{outline:2px solid var(--pph-green);outline-offset:4px;border-radius:2px}" +
   ".pph-copy{position:absolute;left:var(--g);top:calc(var(--nav) + 0.06 * var(--F) + 16px);width:min(28em,calc(var(--wx) - var(--g) - 0.3 * var(--F)));z-index:5;font-size:clamp(14px,calc(var(--F) * 0.05),18px)}" +
@@ -159,7 +159,7 @@ const CSS =
   ".pph-contact{left:calc(var(--rx) + 0.03 * var(--rw));width:calc(0.98 * var(--rw));top:calc(var(--floor) - 0.035 * var(--F));height:calc(0.07 * var(--F));background:radial-gradient(closest-side,rgba(var(--pph-shade),.62),rgba(var(--pph-shade),.28) 55%,rgba(var(--pph-shade),0))}" +
   ".pph-cast{left:calc(var(--rx) + 0.12 * var(--rw));width:calc(1.08 * var(--rw));top:calc(var(--floor) - 0.06 * var(--F));height:calc(0.2 * var(--F));background:radial-gradient(closest-side,rgba(var(--pph-shade),.2),rgba(var(--pph-shade),0))}" +
   ".pph-capshadow{left:calc(var(--wx) + 0.3 * var(--ww));width:calc(0.85 * var(--ww));top:calc(var(--floor) - 0.05 * var(--F));height:calc(0.13 * var(--F));background:radial-gradient(closest-side,rgba(var(--pph-shade),.16),rgba(var(--pph-shade),0))}" +
-  ".pph-logo2{position:absolute;right:var(--g);top:calc(var(--floor) - 0.5 * var(--rh) - 0.6 * 0.15 * var(--F) - var(--lg) - 14px);width:var(--lg);height:auto;aspect-ratio:1;z-index:5;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(var(--pph-shade),.28));animation:pphFloat 6s ease-in-out infinite}" +
+  ".pph-logo2{position:absolute;right:calc(var(--g) + 36px);top:calc(var(--floor) - 0.5 * var(--rh) - 0.6 * 0.15 * var(--F) - var(--lg) - 14px);width:var(--lg);height:auto;aspect-ratio:1;z-index:5;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(var(--pph-shade),.28));animation:pphFloat 6s ease-in-out infinite}" +
   "@keyframes pphFloat{50%{translate:0 -10px}}" +
   ".pph-count{position:absolute;left:0;right:0;top:50%;z-index:7;margin:0;text-align:center;font-family:" + SERIF + ";font-size:clamp(28px,3cqw,44px);line-height:1;color:var(--pph-green);font-variant-numeric:tabular-nums;pointer-events:none}" +
   ".pph-root[data-intro=wait] .pph-l,.pph-root[data-intro=wait] .pph-nl,.pph-root[data-intro=wait] .pph-ui{opacity:0}" +
@@ -167,9 +167,10 @@ const CSS =
   ".pph-root[data-intro=wait] .pph-shadow{opacity:0}" +
   ".pph-root[data-intro=done] .pph-count{display:none}" +
   "@container pph (max-width:700px) or (max-aspect-ratio:1/1){" +
-  ".pph-in{--g:20px;--nav:max(84px,calc(50svh - 88px - 1.3 * (100vw - 40px) * 0.2389));--F:calc((100cqw - 2 * var(--g)) * 0.86 / 3.6);--floor:calc(var(--nav) + 2.5 * var(--F));--lg:max(calc(0.3 * var(--F)),34px)}" +
+  ".pph-in{--g:20px;--nav:max(84px,calc(50svh - 88px - 1.3 * (100vw - 40px) * 0.2389));--F:calc((100cqw - 2 * var(--g)) * 0.86 / 3.6);--floor:calc(var(--nav) + 2.5 * var(--F));--lg:max(calc(0.5 * var(--F)),46px)}" +
   ".pph-name{font-size:max(10px,min(calc(0.15 * var(--F)),calc((100cqw - var(--g) - var(--nx)) / 11.2)))}" +
   ".pph-namesub{display:none}" +
+  ".pph-logo2{right:var(--g)}" +
   ".pph-copy{left:var(--g);right:var(--g);width:auto;max-width:34em;top:calc(var(--floor) + 0.1 * var(--F) + 22px);bottom:auto;font-size:15px}" +
   "}" +
   "@media (max-width:700px),(max-aspect-ratio:1/1){.pph-root{height:max(100svh,calc(84px + 2.6 * (100vw - 40px) * 0.2389 + 260px))!important}}" +
@@ -304,7 +305,7 @@ export function CapsuleHero({
         <figure className="pph-part pph-cap" aria-hidden="true">
           <img src="/img/capsule-white.webp" alt="" width={760} height={682} decoding="async" />
         </figure>
-        <h1 id="pph-title" className="pph-word" aria-label={"Jyraj Clinic: " + word}>
+        <h1 id="pph-title" className="pph-word" aria-label={"Jyraj Clinic, multi speciality clinic in Noida: " + word}>
           {Array.from(word).map((c, i) => <span key={i} className="pph-l" aria-hidden="true">{c}</span>)}
         </h1>
         <figure className="pph-part pph-base">

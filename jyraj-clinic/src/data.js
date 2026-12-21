@@ -117,8 +117,10 @@ export const CONTACT = {
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.9844126797293!2d77.40283647629003!3d28.51011668962777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce9a099c8e677%3A0xfde1406121ba5bab!2sJYRAJ%20CLINIC(Multispecialty)!5e0!3m2!1sen!2sin!4v1746692171463!5m2!1sen!2sin',
   mapLink: 'https://www.google.com/maps/search/?api=1&query=JYRAJ+CLINIC+Multispecialty+Paramount+Florence+Plaza+Sector+137+Noida',
   social: [
-    ['Facebook', 'https://www.facebook.com/share/1ANk8jiGvz/?mibextid=qi2Omg'],
+    ['Facebook', 'https://www.facebook.com/profile.php?id=61554267590441'],
+    ['X', 'https://x.com/DrRajeshPrasad9'],
     ['YouTube', 'https://www.youtube.com/@dr.rajeshprasadgupta6035'],
-    ['Instagram', 'https://www.instagram.com/drrajeshprasadgupta'],
+    ['Instagram', 'https://www.instagram.com/drrajeshprasadgupta/'],
   ],
+
 }

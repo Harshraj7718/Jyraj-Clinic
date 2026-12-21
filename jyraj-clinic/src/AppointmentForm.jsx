@@ -21,7 +21,7 @@ export default function AppointmentForm({ id, eyebrow = 'Contact form', title })
   const [link, setLink] = useState('')
   const today = useMemo(() => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), [])
   const preset = useMemo(() => {
-    const s = new URLSearchParams(location.search).get('service')
+    const s = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('service')
     return OPTIONS.includes(s) ? s : ''
   }, [])
 
